@@ -111,3 +111,24 @@ def decrease_quantity(cart_item_id):
         db.session.delete(cart_item)
     db.session.commit()
     return redirect(url_for('main.cart'))
+
+@main.route('/checkout')
+@login_required
+def checkout():
+    cart_items = CartItem.query.filter_by(user_id=current_user.id).all()
+    total = 0
+    for item in cart_items:
+        total += item.product.price * item.quantity
+    return render_template('checkout.html', cart_items=cart_items, total=total)
+
+# 🆕 FIXED: Added methods=['POST']
+@main.route('/place-order', methods=['POST'])
+@login_required
+def place_order():
+    # Demo simulated order
+    cart_items = CartItem.query.filter_by(user_id=current_user.id).all()
+    for item in cart_items:
+        db.session.delete(item)
+    db.session.commit()
+    flash('Order placed successfully! Thank you for your purchase!', 'success')
+    return redirect(url_for('main.home'))

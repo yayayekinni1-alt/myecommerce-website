@@ -29,7 +29,7 @@ class Product(db.Model):
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
     images = db.relationship('ProductImage', backref='product', lazy=True)
-    cart_items = db.relationship('CartItem', backref='product', lazy=True)  # ← THIS WAS MISSING!
+    cart_items = db.relationship('CartItem', backref='product', lazy=True)
 
 
 class ProductImage(db.Model):
