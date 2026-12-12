@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="mb-4">🛒 Your Shopping Cart</h1>
+
+{% if cart_items %}
+    {% set ns = namespace(total=0) %}
+    {% for item in cart_items %}
+        {% set subtotal = item.quantity * item.product.price %}
+        {% set ns.total = ns.total + subtotal %}
+        <div class="card mb-3">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <h5>{{ item.product.name }}</h5>
+                    <p>Quantity: {{ item.quantity }}</p>
+                    <p>Unit Price: £{{ item.product.price }}</p>
+                    <p><strong>Subtotal: £{{ subtotal }}</strong></p>
+                </div>
+                <div>
+                    <form action="/cart/increase/{{ item.id }}" method="POST" class="d-inline">
+                        {{ csrf_token() }}
+                        <button type="submit" class="btn btn-sm btn-success" {% if item.quantity >= 99 %}disabled{% endif %}>+</button>
+                    </form>
+                    <form action="/cart/decrease/{{ item.id }}" method="POST" class="d-inline">
+                        {{ csrf_token() }}
+                        <button type="submit" class="btn btn-sm btn-warning">-</button>
+                    </form>
+                    <form action="/cart/remove/{{ item.id }}" method="POST" class="d-inline">
+                        {{ csrf_token() }}
+                        <button type="submit" class="btn btn-sm btn-danger">Remove</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+
+    <div class="card bg-light p-3 mt-4">
+        <h3>Total: £{{ ns.total }}</h3>
+        <form action="/checkout" method="POST">
+            {{ csrf_token() }}
+            <button type="submit" class="btn btn-lg btn-success mt-2">Proceed to Checkout</button>
+        </form>
+    </div>
+{% else %}
+    <div class="alert alert-info"><p>Your cart is empty!</p></div>
+{% endif %}
+
+<a href="/" class="btn btn-primary mt-3">← Continue Shopping</a>
+{% endblock %}

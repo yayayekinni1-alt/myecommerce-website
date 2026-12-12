@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>🏪 Our Products</h1>
+<div class="row">
+    {% for product in products %}
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            {% set main_image = product.images | selectattr('is_main', 'equalto', true) | first %}
+            {% if main_image %}
+                <img src="{{ url_for('static', filename='uploads/' + main_image.image_filename) }}" class="card-img-top" alt="{{ product.name }}">
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ product.name }}</h5>
+                <p class="card-text">£{{ product.price }}</p>
+                <a href="/product/{{ product.id }}" class="btn btn-primary">View Product</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
