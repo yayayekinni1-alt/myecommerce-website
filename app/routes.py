@@ -75,7 +75,8 @@ def cart():
         total += item.product.price * item.quantity
     return render_template('cart.html', cart_items=cart_items, total=total)
 
-@main.route('/remove-from-cart/<int:cart_item_id>')
+# 🆕 NOW POST METHODS!
+@main.route('/remove-from-cart/<int:cart_item_id>', methods=['POST'])
 @login_required
 def remove_from_cart(cart_item_id):
     cart_item = CartItem.query.get_or_404(cart_item_id)
@@ -86,7 +87,7 @@ def remove_from_cart(cart_item_id):
     db.session.commit()
     return redirect(url_for('main.cart'))
 
-@main.route('/increase/<int:cart_item_id>')
+@main.route('/increase/<int:cart_item_id>', methods=['POST'])
 @login_required
 def increase_quantity(cart_item_id):
     cart_item = CartItem.query.get_or_404(cart_item_id)
@@ -97,7 +98,7 @@ def increase_quantity(cart_item_id):
     db.session.commit()
     return redirect(url_for('main.cart'))
 
-@main.route('/decrease/<int:cart_item_id>')
+@main.route('/decrease/<int:cart_item_id>', methods=['POST'])
 @login_required
 def decrease_quantity(cart_item_id):
     cart_item = CartItem.query.get_or_404(cart_item_id)

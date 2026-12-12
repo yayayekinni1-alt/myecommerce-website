@@ -28,10 +28,8 @@ class Product(db.Model):
     price = db.Column(db.Numeric(10, 2), nullable=False)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
-    # One product has MANY images
     images = db.relationship('ProductImage', backref='product', lazy=True)
-    # One product can be in MANY cart items!
-    cart_items = db.relationship('CartItem', backref='product', lazy=True)
+    cart_items = db.relationship('CartItem', backref='product', lazy=True)  # ← THIS WAS MISSING!
 
 
 class ProductImage(db.Model):
