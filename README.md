@@ -10,6 +10,6 @@ wait for it to build
 
 then docker compose up
 
-access it on port 5005 on your local system make sure the port is free. otherwise delete any container that is on that port before you can access it
+access it on port 5005 on your local system make sure the port is free. otherwise delete any container that is running on that port before passing the argument <http://localhost.com:5005>
 
-if you using a virtual machine clone it and do as I said above. instead of accessing it on your local system use the public ip instead. 
+if you are using a virtual machine clone it and do as I said above. make sure you set the inbound rule to listen to port 5005. <http://public-ip:5005> 
